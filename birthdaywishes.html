@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nitya 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff9ecf,#ffcce6,#ffd6eb,#ffe5f1);
+    background-size:400% 400%;
+    animation:bgMove 10s ease infinite;
+    overflow:hidden;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:90%;
+    max-width:800px;
+    background:rgba(255,255,255,0.95);
+    padding:40px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+h1{
+    color:#ff4081;
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:2px solid #ff80ab;
+    border-radius:12px;
+    margin:20px 0;
+    font-size:16px;
+    text-align:center;
+}
+
+button{
+    background:#ff4081;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#e91e63;
+    transform:scale(1.05);
+}
+
+#error{
+    color:red;
+    margin-top:15px;
+}
+
+#message{
+    display:none;
+    animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.cake{
+    font-size:90px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+.message-text{
+    font-size:20px;
+    line-height:1.8;
+    color:#555;
+    margin-top:20px;
+}
+
+.signature{
+    margin-top:30px;
+    color:#ff4081;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.heart{
+    position:fixed;
+    font-size:25px;
+    pointer-events:none;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+
+.confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    top:-20px;
+    animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="login">
+
+        <h1>🎁 A Special Surprise For Nitya 🎁</h1>
+
+        <p>
+            Enter the secret passcode to unlock your birthday surprise 💖
+        </p>
+
+        <input
+            type="password"
+            id="passcode"
+            placeholder="Enter Passcode">
+
+        <button onclick="unlockSurprise()">
+            Unlock Surprise ✨
+        </button>
+
+        <div id="error"></div>
+
+    </div>
+
+    <div id="message">
+
+        <div class="cake">🎂</div>
+
+        <h1>Happy Birthday Nitya! 🎉💖</h1>
+
+        <div class="message-text">
+            Dear Nitya,
+            <br><br>
+
+            Wishing you a very Happy Birthday! 🌸✨
+
+            May your day be filled with happiness, laughter,
+            beautiful memories, and endless smiles.
+
+            <br><br>
+
+            May all your dreams come true and may this year
+            bring success, good health, love, and countless
+            wonderful moments.
+
+            <br><br>
+
+            Keep shining, keep smiling, and keep being the
+            amazing person that you are. 💕
+
+            <br><br>
+
+            Enjoy your special day and make unforgettable
+            memories today. 🎂🎉🌷
+        </div>
+
+        <div class="signature">
+            ❤️ With Best Wishes ❤️
+            <br>
+            — Keshav
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function unlockSurprise(){
+
+    const password = "31052007";
+
+    const entered =
+    document.getElementById("passcode").value;
+
+    if(entered === password){
+
+        document.getElementById("login").style.display="none";
+        document.getElementById("message").style.display="block";
+
+        launchConfetti();
+
+    }else{
+
+        document.getElementById("error").innerHTML =
+        "❌ Incorrect Passcode!";
+    }
+}
+
+function createHeart(){
+
+    const heart =
+    document.createElement("div");
+
+    heart.className="heart";
+    heart.innerHTML="💖";
+
+    heart.style.left =
+    Math.random()*100+"vw";
+
+    heart.style.fontSize =
+    (20+Math.random()*20)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,400);
+
+function launchConfetti(){
+
+    for(let i=0;i<150;i++){
+
+        const conf =
+        document.createElement("div");
+
+        conf.className="confetti";
+
+        conf.style.left =
+        Math.random()*100+"vw";
+
+        conf.style.backgroundColor =
+        `hsl(${Math.random()*360},100%,60%)`;
+
+        conf.style.animationDelay =
+        Math.random()*2+"s";
+
+        document.body.appendChild(conf);
+
+        setTimeout(()=>{
+            conf.remove();
+        },5000);
+    }
+}
+
+</script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyDcuJmSntY_T7TWsNfueiPuckIZAqAwV3w",
+    authDomain: "birthdaywishes-e5315.firebaseapp.com",
+    projectId: "birthdaywishes-e5315",
+    storageBucket: "birthdaywishes-e5315.firebasestorage.app",
+    messagingSenderId: "128275376854",
+    appId: "1:128275376854:web:53cad75e9ef414900fb777",
+    measurementId: "G-XQM9MP03LD"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+</body>
+</html>
